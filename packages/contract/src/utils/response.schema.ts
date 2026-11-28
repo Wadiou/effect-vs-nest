@@ -14,8 +14,8 @@ export const wrappedError = <const C extends string>(
 export const wrappedResponse = <T extends z.ZodType>(dataSchema: T) => {
 	const meta = dataSchema.meta();
 	if (
-		!meta?.title ||
-		!meta.description ||
+		meta?.title === undefined ||
+		meta.description === undefined ||
 		!Array.isArray(meta.examples) ||
 		meta.examples.length === 0
 	) {
