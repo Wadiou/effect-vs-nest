@@ -1,41 +1,65 @@
 import { oc } from "@orpc/contract";
 import { openapi } from "@orpc/openapi";
 
-import { forbidden } from "../common/errors.js";
-import { paginated } from "../common/pagination.js";
+import { wrappedError, wrappedResponse } from "../utils/response.schema.js";
 import {
 	createProductInput,
 	listProductsInput,
 	productIdInput,
-	productSchema,
 	updateProductInput,
-} from "./products.schema.js";
+} from "./products.input.js";
+import { productPageSchema, productSchema } from "./products.output.js";
 
-const notFound = { NOT_FOUND: { message: "Product not found" } };
+const tags = ["Products"];
+const unauthorized = wrappedError("Must be logged in", "UNAUTHORIZED");
+const forbidden = wrappedError("Admins only", "FORBIDDEN");
+const notFound = wrappedError("Product not found", "PRODUCT_NOT_FOUND");
 
 export const productsContract = oc
-	.meta(openapi({ prefix: "/products", tags: ["Products"] }))
+	.meta(openapi({ prefix: "/products" }))
 	.router({
 		list: oc
-			.meta(openapi({ method: "GET", path: "/" }))
+			.meta(
+				openapi({ method: "GET", path: "/", summary: "List Products", tags }),
+			)
 			.input(listProductsInput)
-			.output(paginated(productSchema)),
+			.output(wrappedResponse(productPageSchema)),
 
 		get: oc
-			.meta(openapi({ method: "GET", path: "/{id}" }))
+			.meta(
+				openapi({ method: "GET", path: "/{id}", summary: "Get Product", tags }),
+			)
 			.input(productIdInput)
-			.errors(notFound)
-			.output(productSchema),
+			.errors({
+				NOT_FOUND: notFound,
+			})
+			.output(wrappedResponse(productSchema)),
 
 		create: oc
-			.meta(openapi({ method: "POST", path: "/" }))
+			.meta(
+				openapi({ method: "POST", path: "/", summary: "Create Product", tags }),
+			)
 			.input(createProductInput)
-			.errors(forbidden)
-			.output(productSchema),
+			.errors({
+				UNAUTHORIZED: unauthorized,
+				FORBIDDEN: forbidden,
+			})
+			.output(wrappedResponse(productSchema)),
 
 		update: oc
-			.meta(openapi({ method: "PATCH", path: "/{id}" }))
+			.meta(
+				openapi({
+					method: "PATCH",
+					path: "/{id}",
+					summary: "Update Product",
+					tags,
+				}),
+			)
 			.input(updateProductInput)
-			.errors({ ...forbidden, ...notFound })
-			.output(productSchema),
+			.errors({
+				UNAUTHORIZED: unauthorized,
+				FORBIDDEN: forbidden,
+				NOT_FOUND: notFound,
+			})
+			.output(wrappedResponse(productSchema)),
 	});

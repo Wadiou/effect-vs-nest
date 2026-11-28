@@ -2,15 +2,6 @@ import { z } from "zod";
 
 import { paginationInput } from "../common/pagination.js";
 
-export const productSchema = z.object({
-	id: z.uuid(),
-	name: z.string(),
-	description: z.string(),
-	priceCents: z.number().int().min(0),
-	stock: z.number().int().min(0),
-	createdAt: z.iso.datetime(),
-});
-
 export const listProductsInput = paginationInput.extend({
 	search: z.string().trim().max(100).optional(),
 });
@@ -28,4 +19,6 @@ export const updateProductInput = createProductInput
 	.partial()
 	.extend({ id: z.uuid() });
 
-export type Product = z.infer<typeof productSchema>;
+export type ListProductsInput = z.infer<typeof listProductsInput>;
+export type CreateProductInput = z.infer<typeof createProductInput>;
+export type UpdateProductInput = z.infer<typeof updateProductInput>;
