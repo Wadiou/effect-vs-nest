@@ -6,10 +6,8 @@ export const paginationInput = z.object({
 	pageSize: z.coerce.number().int().min(1).max(50).default(12),
 });
 
-export const paginated = <T extends z.ZodType>(item: T) =>
-	z.object({
-		items: z.array(item),
-		total: z.number().int().min(0),
-		page: z.number().int().min(1),
-		pageSize: z.number().int().min(1),
-	});
+export const pageFields = {
+	total: z.number().int().min(0),
+	page: z.number().int().min(1),
+	pageSize: z.number().int().min(1),
+};
