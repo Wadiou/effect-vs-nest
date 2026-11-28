@@ -1,10 +1,9 @@
-import { register } from "node:module";
-
 import { HttpInstrumentation } from "@opentelemetry/instrumentation-http";
 import { PgInstrumentation } from "@opentelemetry/instrumentation-pg";
 import { PinoInstrumentation } from "@opentelemetry/instrumentation-pino";
 import { NodeSDK } from "@opentelemetry/sdk-node";
 import { ORPCInstrumentation } from "@orpc/opentelemetry";
+import { register } from "import-in-the-middle/register-hooks.mjs";
 
 let sdk: NodeSDK | undefined;
 
@@ -13,12 +12,12 @@ let sdk: NodeSDK | undefined;
  * Call it before the app is imported, so the libraries can still be patched.
  */
 export function startTelemetry() {
-	if (!process.env.OTEL_EXPORTER_OTLP_ENDPOINT) {
+	const endpoint = process.env.OTEL_EXPORTER_OTLP_ENDPOINT;
+	if (endpoint === undefined || endpoint === "") {
 		return;
 	}
 	// patches libraries that are loaded with `import`
-	// oxlint-disable-next-line typescript/no-deprecated -- the OpenTelemetry hook is a loader that only `register` takes
-	register("@opentelemetry/instrumentation/hook.mjs", import.meta.url);
+	register();
 	sdk = new NodeSDK({
 		serviceName: "nest",
 		instrumentations: [
