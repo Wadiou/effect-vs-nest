@@ -1,0 +1,23 @@
+{
+	"name": "@repo/i18n",
+	"private": true,
+	"type": "module",
+	"exports": {
+		"./backend": {
+			"types": "./dist/bundles/backend/index.d.ts",
+			"default": "./dist/bundles/backend/index.js"
+		}
+	},
+	"scripts": {
+		"build": "tsc",
+		"typecheck": "tsc --noEmit"
+	},
+	"dependencies": {
+		"@repo/shared": "workspace:*"
+	},
+	"devDependencies": {
+		"@repo/typescript-config": "workspace:*",
+		"@types/node": "catalog:",
+		"typescript": "catalog:"
+	}
+}
