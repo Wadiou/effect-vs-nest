@@ -7,3 +7,4 @@ dist
 
 # local drafts and plans, never committed
 tmp/
+.env.test
