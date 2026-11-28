@@ -15,6 +15,7 @@
 		"migrate": "drizzle-kit migrate"
 	},
 	"dependencies": {
+		"@repo/shared": "workspace:*",
 		"drizzle-orm": "catalog:"
 	},
 	"devDependencies": {

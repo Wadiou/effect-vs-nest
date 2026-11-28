@@ -1,3 +1,4 @@
+import { DEFAULT_LOCALE, SUPPORTED_LOCALES } from "@repo/shared/i18n";
 import { boolean, index, pgTable, text, timestamp } from "drizzle-orm/pg-core";
 
 // tables Better Auth reads and writes
@@ -17,6 +18,9 @@ export const user = pgTable("user", {
 	image: text("image"),
 	role: text("role", { enum: ["customer", "admin"] })
 		.default("customer")
+		.notNull(),
+	locale: text("locale", { enum: SUPPORTED_LOCALES })
+		.default(DEFAULT_LOCALE)
 		.notNull(),
 	...timestamps,
 });
