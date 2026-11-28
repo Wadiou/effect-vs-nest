@@ -3,12 +3,12 @@ import { ClientError } from "@/common/errors/client-error.js";
 
 export class OrderNotFound extends ClientError<"ORDER_NOT_FOUND"> {
 	constructor() {
-		super("NOT_FOUND", "ORDER_NOT_FOUND", "Order not found");
+		super("NOT_FOUND", "ORDER_NOT_FOUND");
 	}
 }
 
 export class OrderNotCancellable extends ClientError<"ORDER_NOT_CANCELLABLE"> {
 	constructor() {
-		super("CONFLICT", "ORDER_NOT_CANCELLABLE", "This order can't be cancelled");
+		super("CONFLICT", "ORDER_NOT_CANCELLABLE");
 	}
 }

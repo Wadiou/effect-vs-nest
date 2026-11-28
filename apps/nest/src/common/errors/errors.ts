@@ -4,12 +4,12 @@ import { ClientError } from "./client-error.js";
 // the errors any route can answer
 export class Unauthorized extends ClientError<"UNAUTHORIZED"> {
 	constructor() {
-		super("UNAUTHORIZED", "UNAUTHORIZED", "Must be logged in");
+		super("UNAUTHORIZED", "UNAUTHORIZED");
 	}
 }
 
 export class Forbidden extends ClientError<"FORBIDDEN"> {
 	constructor() {
-		super("FORBIDDEN", "FORBIDDEN", "Admins only");
+		super("FORBIDDEN", "FORBIDDEN");
 	}
 }

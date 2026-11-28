@@ -3,12 +3,12 @@ import { ClientError } from "@/common/errors/client-error.js";
 
 export class ProductNotFound extends ClientError<"PRODUCT_NOT_FOUND"> {
 	constructor() {
-		super("NOT_FOUND", "PRODUCT_NOT_FOUND", "Product not found");
+		super("NOT_FOUND", "PRODUCT_NOT_FOUND");
 	}
 }
 
 export class OutOfStock extends ClientError<"OUT_OF_STOCK"> {
 	constructor() {
-		super("CONFLICT", "OUT_OF_STOCK", "Not enough stock");
+		super("CONFLICT", "OUT_OF_STOCK");
 	}
 }
