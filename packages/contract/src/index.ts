@@ -13,6 +13,8 @@ export const contract = populateRouterContractOpenAPIPaths(
 
 export type Contract = typeof contract;
 
-export { customErrorStatus } from "./common/errors.js";
-export * from "./orders/orders.schema.js";
-export * from "./products/products.schema.js";
+export * from "./orders/orders.input.js";
+export * from "./orders/orders.output.js";
+export * from "./products/products.input.js";
+export * from "./products/products.output.js";
+export * from "./utils/response.schema.js";
