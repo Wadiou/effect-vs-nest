@@ -1,5 +1,7 @@
 import { drizzleAdapter } from "@better-auth/drizzle-adapter/relations-v2";
+import { i18n, locales } from "@better-auth/i18n";
 import { account, session, user, verification } from "@repo/db";
+import { DEFAULT_LOCALE, isValidLocale } from "@repo/shared/i18n";
 import { betterAuth } from "better-auth";
 import { testUtils } from "better-auth/plugins";
 import type { PinoLogger } from "nestjs-pino";
@@ -31,6 +33,26 @@ export function createAuth({ config, drizzle, logger }: AuthDeps) {
 			additionalFields: {
 				// input: false, so nobody can sign up as an admin
 				role: { type: "string", input: false, defaultValue: "customer" },
+				locale: { type: "string", input: false, defaultValue: DEFAULT_LOCALE },
+			},
+		},
+		databaseHooks: {
+			user: {
+				create: {
+					// a new account keeps the language it signed up in
+					before: async (newUser, ctx) => {
+						const cookie = ctx?.headers?.get("cookie") ?? "";
+						const locale = /(?:^|;\s*)LOCALE=(?<locale>[^;]+)/u.exec(cookie)
+							?.groups?.locale;
+						return {
+							data: {
+								...newUser,
+								locale:
+									locale && isValidLocale(locale) ? locale : DEFAULT_LOCALE,
+							},
+						};
+					},
+				},
 			},
 		},
 		logger: {
@@ -42,6 +64,16 @@ export function createAuth({ config, drizzle, logger }: AuthDeps) {
 			},
 		},
 		// signs test users in without going through HTTP
-		plugins: config.app.nodeEnv === "production" ? [] : [testUtils()],
+		plugins: [
+			// Better Auth's own errors, in the same languages
+			i18n({
+				defaultLocale: DEFAULT_LOCALE,
+				translations: { en: locales.en, fr: locales.fr, ar: locales.ar },
+				detection: ["session", "cookie", "header"],
+				localeCookie: "LOCALE",
+				userLocaleField: "locale",
+			}),
+			...(config.app.nodeEnv === "production" ? [] : [testUtils()]),
+		],
 	});
 }
