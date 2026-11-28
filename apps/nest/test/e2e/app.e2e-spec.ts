@@ -24,7 +24,7 @@ describe("HTTP", () => {
 		const response = await server().get("/products?page=1").expect(200);
 
 		expect(response.body).toMatchObject({
-			message: "Operation completed successfully",
+			message: "Operation completed successfully.",
 			data: { page: 1 },
 		});
 	});
@@ -78,5 +78,44 @@ describe("HTTP", () => {
 			code: "NOT_FOUND",
 			data: { code: "PRODUCT_NOT_FOUND" },
 		});
+	});
+	it("answers in the language of the request", async () => {
+		const missing = await server()
+			.get(`/products/${crypto.randomUUID()}`)
+			.set("accept-language", "fr")
+			.expect(404);
+		const refused = await server()
+			.get("/orders")
+			.set("cookie", "LOCALE=ar")
+			.expect(401);
+		const listed = await server()
+			.get("/products")
+			.set("accept-language", "fr")
+			.expect(200);
+
+		expect(missing.body).toMatchObject({ message: "Produit introuvable." });
+		expect(refused.body).toMatchObject({
+			message: "يجب تسجيل الدخول للقيام بهذا الإجراء.",
+		});
+		expect(listed.body).toMatchObject({ message: "Opération réussie." });
+	});
+
+	it("keeps the language of sign up on the account", async () => {
+		const agent = request.agent(app.getHttpServer());
+		const signUp = await agent
+			.post("/api/auth/sign-up/email")
+			.set("cookie", "LOCALE=fr")
+			.send({
+				name: "Test",
+				email: `${crypto.randomUUID()}@test.dev`,
+				password: "password1234",
+			})
+			.expect(200);
+		const missing = await agent
+			.get(`/orders/${crypto.randomUUID()}`)
+			.expect(404);
+
+		expect(signUp.body).toMatchObject({ user: { locale: "fr" } });
+		expect(missing.body).toMatchObject({ message: "Commande introuvable." });
 	});
 });

@@ -37,7 +37,7 @@ describe("products", () => {
 		const response = await call(controller.create(), KEYBOARD, { context });
 
 		expect(response).toMatchObject({
-			message: "Product created",
+			message: "Product created.",
 			data: KEYBOARD,
 		});
 	});
