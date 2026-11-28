@@ -1,0 +1,8 @@
+export const DRIZZLE_CONFIG = {
+	POOL: {
+		CONNECTION_TIMEOUT_MS: 5000,
+		IDLE_TIMEOUT_MS: 30_000,
+		MAX: 5,
+		STATEMENT_TIMEOUT_MS: 10_000,
+	},
+} as const;
