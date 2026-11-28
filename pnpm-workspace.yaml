@@ -3,8 +3,14 @@ packages:
   - "packages/*"
 
 catalog:
+  "@orpc/client": 2.0.0-beta.53
   "@orpc/contract": 2.0.0-beta.53
+  "@orpc/json-schema": 2.0.0-beta.53
+  "@orpc/nest": 2.0.0-beta.53
+  "@orpc/server": 2.0.0-beta.53
+  "@orpc/zod": 2.0.0-beta.53
   "@orpc/openapi": 2.0.0-beta.53
+  "@orpc/opentelemetry": 2.0.0-beta.53
   "@types/node": ^24.19.2
   drizzle-kit: 1.0.0-rc.6
   drizzle-orm: 1.0.0-rc.6
@@ -22,3 +28,9 @@ catalog:
   oxlint: 1.94.0
   oxlint-tsgolint: 7.0.2007
   ultracite: 8.3.1
+
+# install scripts allowed to run
+allowBuilds:
+  "@nestjs/core": true
+  "@swc/core": true
+  protobufjs: true

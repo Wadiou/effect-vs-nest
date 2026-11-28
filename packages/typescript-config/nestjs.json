@@ -1,0 +1,14 @@
+{
+	"$schema": "https://json.schemastore.org/tsconfig",
+	"display": "NestJS",
+	"extends": "./base.json",
+	"compilerOptions": {
+		"types": ["node"],
+		"experimentalDecorators": true,
+		"emitDecoratorMetadata": true,
+		"isolatedModules": false,
+		"verbatimModuleSyntax": false,
+		"declaration": false,
+		"declarationMap": false
+	}
+}

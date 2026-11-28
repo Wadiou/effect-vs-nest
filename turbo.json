@@ -7,6 +7,15 @@
 		},
 		"typecheck": {
 			"dependsOn": ["^build"]
+		},
+		"dev": {
+			"dependsOn": ["^build"],
+			"cache": false,
+			"persistent": true
+		},
+		"test": {
+			"dependsOn": ["^build"],
+			"cache": false
 		}
 	}
 }

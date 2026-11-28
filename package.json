@@ -4,6 +4,7 @@
 	"type": "module",
 	"scripts": {
 		"build": "turbo build",
+		"dev": "turbo dev",
 		"typecheck": "turbo typecheck",
 		"infra:up": "docker compose up -d --wait",
 		"infra:down": "docker compose down",
@@ -12,13 +13,16 @@
 		"check": "ultracite check",
 		"fix": "ultracite fix",
 		"commit": "cz",
-		"prepare": "husky"
+		"prepare": "husky",
+		"test": "turbo test",
+		"db:migrate:test": "dotenv -o -e .env.test -- pnpm db:migrate"
 	},
 	"devDependencies": {
 		"@commitlint/cli": "catalog:",
 		"@commitlint/config-conventional": "catalog:",
 		"@commitlint/cz-commitlint": "catalog:",
 		"commitizen": "catalog:",
+		"dotenv-cli": "^11.0.0",
 		"husky": "catalog:",
 		"lint-staged": "catalog:",
 		"oxfmt": "catalog:",
