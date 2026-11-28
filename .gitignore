@@ -1,0 +1,9 @@
+node_modules
+dist
+.turbo
+.env
+*.tsbuildinfo
+.claude
+
+# local drafts and plans, never committed
+tmp/
