@@ -14,7 +14,7 @@
 		"fix": "ultracite fix",
 		"commit": "cz",
 		"prepare": "husky",
-		"test": "turbo test",
+		"test": "turbo test --concurrency=1",
 		"db:migrate:test": "dotenv -o -e .env.test -- pnpm db:migrate"
 	},
 	"devDependencies": {
