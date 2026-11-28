@@ -28,7 +28,7 @@ declare module "@orpc/server" {
 					converters: [new ZodToJsonSchemaConverter()],
 				}),
 			],
-			interceptors: [onError((error) => handleORPCError(error))],
+			interceptors: [onError(handleORPCError)],
 		}),
 	],
 })

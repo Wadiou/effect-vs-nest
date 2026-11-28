@@ -25,7 +25,7 @@ describe("orders", () => {
 	});
 
 	const createProduct = async (stock: number) =>
-		await products.create({
+		products.create({
 			name: crypto.randomUUID(),
 			description: "",
 			priceCents: 500,
@@ -72,9 +72,8 @@ describe("orders", () => {
 		const last = await createProduct(1);
 		const buyers = await Promise.all(Array.from({ length: 5 }, createBuyer));
 		const results = await Promise.allSettled(
-			buyers.map(
-				async (buyer) =>
-					await orders.create(buyer, [{ productId: last.id, quantity: 1 }]),
+			buyers.map(async (buyer) =>
+				orders.create(buyer, [{ productId: last.id, quantity: 1 }]),
 			),
 		);
 

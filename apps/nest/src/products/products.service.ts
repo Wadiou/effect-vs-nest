@@ -72,7 +72,7 @@ export class ProductsService {
 	async update({ id, ...changes }: UpdateProductInput) {
 		// an update with nothing to set is not valid SQL
 		if (Object.values(changes).every((value) => value === undefined)) {
-			return await this.get(id);
+			return this.get(id);
 		}
 		const [row] = await this.drizzle.db
 			.update(product)

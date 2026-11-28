@@ -20,12 +20,13 @@ export function createHttpAdapter(config: AppConfig) {
 		exposedHeaders: ["x-trace-id"],
 	});
 	// so a bug report can quote the trace
-	adapter.getInstance().addHook("onRequest", async (_request, reply) => {
+	adapter.getInstance().addHook("onRequest", (_request, reply, done) => {
 		const traceId = trace.getActiveSpan()?.spanContext().traceId;
-		if (traceId) {
+		if (traceId !== undefined) {
 			// set on the raw response, which the auth routes write to directly
 			reply.raw.setHeader("x-trace-id", traceId);
 		}
+		done();
 	});
 	return adapter;
 }

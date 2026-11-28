@@ -16,7 +16,7 @@ export class UserSessionLocaleResolver implements I18nResolver {
 		const { headers } = context
 			.switchToHttp()
 			.getRequest<{ headers: IncomingHttpHeaders }>();
-		if (!headers.cookie) {
+		if (headers.cookie === undefined) {
 			return undefined;
 		}
 		// this runs before the auth guard, so the session is read here

@@ -26,6 +26,7 @@ export class OrdersService {
 			const priced = [];
 			// one lock order for every buyer, so two orders cannot deadlock
 			for (const line of this.byProductId(lines)) {
+				// oxlint-disable-next-line no-await-in-loop -- rows are locked one after another, in one order
 				const reserved = await this.productsService.reserveStock(tx, line);
 				priced.push({ ...line, unitPriceCents: reserved.priceCents });
 			}
@@ -45,7 +46,7 @@ export class OrdersService {
 				.values(priced.map((line) => ({ ...line, orderId: created.id })));
 			return created.id;
 		});
-		return await this.get(userId, id);
+		return this.get(userId, id);
 	}
 
 	async list(userId: string, input: { page: number; pageSize: number }) {
@@ -111,10 +112,11 @@ export class OrdersService {
 				.from(orderItem)
 				.where(eq(orderItem.orderId, id));
 			for (const line of this.byProductId(lines)) {
+				// oxlint-disable-next-line no-await-in-loop -- same lock order as placing an order
 				await this.productsService.releaseStock(tx, line);
 			}
 		});
-		return await this.get(userId, id);
+		return this.get(userId, id);
 	}
 
 	private byProductId<T extends StockLine>(lines: T[]) {

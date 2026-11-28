@@ -31,7 +31,7 @@ describe("products", () => {
 	});
 
 	const create = async (name: string) =>
-		await call(controller.create(), { ...KEYBOARD, name }, { context });
+		call(controller.create(), { ...KEYBOARD, name }, { context });
 
 	it("creates a product and answers it wrapped", async () => {
 		const response = await call(controller.create(), KEYBOARD, { context });

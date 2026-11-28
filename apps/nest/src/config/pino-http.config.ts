@@ -22,7 +22,7 @@ export function createPinoHttpOptions({
 		genReqId: (req: LoggableRequest) => {
 			const header = req.headers["x-request-id"];
 			const id = Array.isArray(header) ? header[0] : header;
-			return id?.length ? id : randomUUID();
+			return id !== undefined && id !== "" ? id : randomUUID();
 		},
 		customProps: () => ({ service: "nest" }),
 		customLogLevel: (_req, res: ServerResponse, error) => {

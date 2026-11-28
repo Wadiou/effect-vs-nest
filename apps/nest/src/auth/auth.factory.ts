@@ -48,7 +48,9 @@ export function createAuth({ config, drizzle, logger }: AuthDeps) {
 							data: {
 								...newUser,
 								locale:
-									locale && isValidLocale(locale) ? locale : DEFAULT_LOCALE,
+									locale !== undefined && isValidLocale(locale)
+										? locale
+										: DEFAULT_LOCALE,
 							},
 						};
 					},
