@@ -4,7 +4,7 @@ import { implement } from "@orpc/server";
 import { contract } from "@repo/contract";
 import { AllowAnonymous, Roles } from "@thallesp/nestjs-better-auth";
 
-import { successResponse } from "@/common/success/success-response.js";
+import { translatedSuccess } from "@/common/success/translated-success.js";
 
 import { ProductsService } from "./products.service.js";
 
@@ -16,7 +16,7 @@ export class ProductsController {
 	@Implement(contract.products.list)
 	list() {
 		return implement(contract.products.list).handler(async ({ input }) =>
-			successResponse(await this.productsService.list(input)),
+			translatedSuccess(await this.productsService.list(input)),
 		);
 	}
 
@@ -24,7 +24,7 @@ export class ProductsController {
 	@Implement(contract.products.get)
 	get() {
 		return implement(contract.products.get).handler(async ({ input }) =>
-			successResponse(await this.productsService.get(input.id)),
+			translatedSuccess(await this.productsService.get(input.id)),
 		);
 	}
 
@@ -32,7 +32,7 @@ export class ProductsController {
 	@Implement(contract.products.create)
 	create() {
 		return implement(contract.products.create).handler(async ({ input }) =>
-			successResponse(
+			translatedSuccess(
 				await this.productsService.create(input),
 				"PRODUCT_CREATED",
 			),
@@ -43,7 +43,7 @@ export class ProductsController {
 	@Implement(contract.products.update)
 	update() {
 		return implement(contract.products.update).handler(async ({ input }) =>
-			successResponse(
+			translatedSuccess(
 				await this.productsService.update(input),
 				"PRODUCT_UPDATED",
 			),
