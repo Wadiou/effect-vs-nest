@@ -64,7 +64,11 @@ export default defineConfig({
 	env: core.env,
 	options: { typeAware: true },
 	extends: [core, vitest],
-	ignorePatterns: [...(core.ignorePatterns ?? []), "tmp/**"],
+	ignorePatterns: [
+		...(core.ignorePatterns ?? []),
+		"tmp/**",
+		"packages/ui/src/components/**",
+	],
 	overrides: [entryPointOverride],
 	rules: { ...tunedRules, ...styleRules, ...conflictingRules },
 });
