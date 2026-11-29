@@ -1,6 +1,8 @@
 node_modules
 dist
 dist-scripts
+.tanstack
+routeTree.gen.ts
 .turbo
 .env
 *.tsbuildinfo
