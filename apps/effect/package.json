@@ -6,6 +6,7 @@
 		"dev": "dotenv -e ../../.env -- bun --watch src/main.ts",
 		"start": "dotenv -e ../../.env -- bun src/main.ts",
 		"typecheck": "tsc --noEmit",
+		"script:seed": "dotenv -e ../../.env -- bun scripts/seed/seed.ts",
 		"test": "dotenv -o -e ../../.env -e ../../.env.test -- bun --bun vitest run"
 	},
 	"dependencies": {
@@ -36,6 +37,7 @@
 	"devDependencies": {
 		"@orpc/client": "catalog:",
 		"@orpc/contract": "catalog:",
+		"@repo/fixtures": "workspace:*",
 		"@repo/typescript-config": "workspace:*",
 		"@types/bun": "^1.4.5",
 		"@types/pg": "^8.23.1",
