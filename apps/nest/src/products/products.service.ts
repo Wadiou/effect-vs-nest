@@ -85,6 +85,19 @@ export class ProductsService {
 		return this.toProduct(row);
 	}
 
+	/** Saves which file in storage is the picture. */
+	async setImageKey(id: string, imageKey: string) {
+		const [row] = await this.drizzle.db
+			.update(product)
+			.set({ imageKey })
+			.where(eq(product.id, id))
+			.returning();
+		if (!row) {
+			throw new ProductNotFound();
+		}
+		return this.toProduct(row);
+	}
+
 	/** Takes the quantity only if enough is left, so two buyers cannot get the last one. */
 	async reserveStock(tx: DrizzleTransaction, line: StockLine) {
 		const [reserved] = await tx

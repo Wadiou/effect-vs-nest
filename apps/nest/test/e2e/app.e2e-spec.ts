@@ -60,6 +60,10 @@ describe("HTTP", () => {
 			defined: true,
 			data: { code: "FORBIDDEN" },
 		});
+		await agent
+			.post(`/products/${crypto.randomUUID()}/image`)
+			.send({ contentType: "image/png", contentLength: 10 })
+			.expect(403);
 	});
 
 	it("answers 422 for a wrong input", async () => {
