@@ -7,6 +7,7 @@ export default {
 			"always",
 			[
 				"web",
+				"ui",
 				"nest",
 				"effect",
 				"contract",
