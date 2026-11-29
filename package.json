@@ -6,7 +6,7 @@
 		"build": "turbo build",
 		"dev": "turbo dev",
 		"typecheck": "turbo typecheck",
-		"infra:up": "docker compose up -d --wait",
+		"infra:up": "docker compose up -d --wait && docker compose wait storage-setup",
 		"infra:down": "docker compose down",
 		"db:generate": "pnpm --filter @repo/db run generate",
 		"db:migrate": "pnpm --filter @repo/db run migrate",
