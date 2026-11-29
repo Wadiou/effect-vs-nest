@@ -46,6 +46,23 @@ describe("HTTP", () => {
 		};
 	};
 
+	it("lets an account save its language, and only a known one", async () => {
+		const { cookie } = await signUp();
+		const headers = { cookie, origin: "http://localhost:4000" };
+
+		const saved = await request(
+			"/api/auth/update-user",
+			post({ locale: "fr" }, headers),
+		);
+		const refused = await request(
+			"/api/auth/update-user",
+			post({ locale: "de" }, headers),
+		);
+
+		expect(saved.status).toBe(200);
+		expect(refused.status).toBe(400);
+	});
+
 	it("answers health", async () => {
 		const response = await request("/health");
 

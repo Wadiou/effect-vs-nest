@@ -1,6 +1,7 @@
 import { drizzleAdapter } from "@better-auth/drizzle-adapter/relations-v2";
 import { i18n, locales } from "@better-auth/i18n";
 import { account, relations, session, user, verification } from "@repo/db";
+import { USER_ADDITIONAL_FIELDS } from "@repo/shared/auth";
 import { DEFAULT_LOCALE } from "@repo/shared/i18n";
 import { betterAuth } from "better-auth";
 import { testUtils } from "better-auth/plugins";
@@ -49,13 +50,7 @@ const createAuth = ({
 			schema: { user, session, account, verification },
 		}),
 		emailAndPassword: { enabled: true },
-		user: {
-			additionalFields: {
-				// input: false, so nobody can sign up as an admin
-				role: { type: "string", input: false, defaultValue: "customer" },
-				locale: { type: "string", input: false, defaultValue: DEFAULT_LOCALE },
-			},
-		},
+		user: { additionalFields: USER_ADDITIONAL_FIELDS },
 		databaseHooks: {
 			user: {
 				create: {
