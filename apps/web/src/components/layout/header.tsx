@@ -6,6 +6,13 @@ import { LocalizedLink } from "@/i18n/navigation";
 
 import { BackendSwitch } from "./backend-switch";
 
+const NAV_LINK = {
+	className: "flex items-center border-b-2 px-4",
+	activeProps: { className: "border-primary font-medium text-foreground" },
+	// not in `className`, where it would win over the active colors
+	inactiveProps: { className: "border-transparent text-muted-foreground" },
+};
+
 export function Header() {
 	const t = useTranslations();
 
@@ -16,14 +23,7 @@ export function Header() {
 				<div className="text-muted-foreground text-xs">{t("app.tagline")}</div>
 			</LocalizedLink>
 			<nav aria-label={t("header.pages")} className="flex items-stretch gap-2">
-				<LocalizedLink
-					to="/"
-					className="text-muted-foreground flex items-center border-b-2 border-transparent px-4"
-					activeProps={{
-						className: "border-primary font-medium text-foreground",
-					}}
-					activeOptions={{ exact: true }}
-				>
+				<LocalizedLink to="/" {...NAV_LINK} activeOptions={{ exact: true }}>
 					{t("header.shop")}
 				</LocalizedLink>
 			</nav>
