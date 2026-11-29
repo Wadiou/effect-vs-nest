@@ -36,7 +36,7 @@
 	},
 	"lint-staged": {
 		"*.{js,mjs,cjs,ts,tsx,mts,cts,json,jsonc,css}": [
-			"ultracite fix"
+			"ultracite fix --no-error-on-unmatched-pattern"
 		]
 	},
 	"config": {
