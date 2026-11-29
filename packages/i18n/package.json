@@ -10,6 +10,10 @@
 		"./translate": {
 			"types": "./dist/translate.d.ts",
 			"default": "./dist/translate.js"
+		},
+		"./web/*": {
+			"types": "./dist/web/*.d.ts",
+			"default": "./dist/web/*.js"
 		}
 	},
 	"scripts": {
