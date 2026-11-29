@@ -30,6 +30,11 @@ export function Header() {
 				<LocalizedLink to="/" {...NAV_LINK} activeOptions={{ exact: true }}>
 					{t("header.shop")}
 				</LocalizedLink>
+				{session ? (
+					<LocalizedLink to="/orders" {...NAV_LINK}>
+						{t("header.myOrders")}
+					</LocalizedLink>
+				) : null}
 			</nav>
 			<div className="flex flex-wrap items-center gap-2 py-1.5">
 				<BackendSwitch />
