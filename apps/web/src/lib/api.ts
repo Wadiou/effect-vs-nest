@@ -15,7 +15,7 @@ const ORIGINS: Record<Backend, string> = {
 	effect: env.VITE_EFFECT_URL,
 };
 
-// one client per backend. Their query keys differ, so one never shows the other's data
+// one client per backend. Their query keys differ, so each has its own cache
 function createApi(backend: Backend) {
 	const link = new OpenAPILink(contract, {
 		origin: ORIGINS[backend],
