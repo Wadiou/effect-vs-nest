@@ -6,6 +6,7 @@ import { useMoney } from "@/hooks/use-money";
 import { LocalizedLink } from "@/i18n/navigation";
 
 import { CartLine } from "./cart-line";
+import { PlaceOrder } from "./place-order";
 
 export function EmptyCart() {
 	const t = useTranslations("cart");
@@ -44,7 +45,12 @@ export function CartContents({
 					<span>{t("total")}</span>
 					<span className="font-mono">{money(total)}</span>
 				</div>
-				<span className="text-muted-foreground text-xs">{t("noPayment")}</span>
+				<PlaceOrder
+					items={lines.map(({ product, quantity }) => ({
+						productId: product.id,
+						quantity,
+					}))}
+				/>
 			</div>
 		</div>
 	);

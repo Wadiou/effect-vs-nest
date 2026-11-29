@@ -9,6 +9,8 @@ interface Cart {
 	quantities: Record<string, number>;
 	setQuantity: (productId: string, quantity: number) => void;
 	remove: (productId: string) => void;
+	// after an order is placed
+	clear: () => void;
 }
 
 export const useCart = create<Cart>()(
@@ -19,6 +21,9 @@ export const useCart = create<Cart>()(
 				set(({ quantities }) => ({
 					quantities: { ...quantities, [productId]: quantity },
 				}));
+			},
+			clear: () => {
+				set({ quantities: {} });
 			},
 			remove: (productId) => {
 				set(({ quantities }) => ({
