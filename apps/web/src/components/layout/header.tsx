@@ -1,5 +1,6 @@
 import { useTranslations } from "use-intl";
 
+import { CartLink } from "@/components/cart/cart-link";
 import { LanguageMenu } from "@/components/locale/language-menu";
 import { LocalizedLink } from "@/i18n/navigation";
 
@@ -29,6 +30,7 @@ export function Header() {
 			<div className="flex flex-wrap items-center gap-2 py-1.5">
 				<BackendSwitch />
 				<LanguageMenu />
+				<CartLink />
 			</div>
 		</header>
 	);
