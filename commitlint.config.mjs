@@ -11,6 +11,7 @@ export default {
 				"effect",
 				"contract",
 				"db",
+				"fixtures",
 				"i18n",
 				"shared",
 				"monorepo",
