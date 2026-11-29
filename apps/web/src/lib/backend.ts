@@ -15,14 +15,16 @@ export const BACKEND_LABELS: Record<Backend, string> = {
 
 export const parseBackend = z.enum(BACKENDS).catch("nest");
 
+// the choice written in a Cookie header
+export const backendFromCookies = (cookies: string) =>
+	parseBackend.parse(
+		new RegExp(`(?:^|; )${COOKIE}=([^;]*)`, "u").exec(cookies)?.[1],
+	);
+
 // a cookie, so the server renders the same choice as the browser
 export const getBackend = createIsomorphicFn()
 	.server(() => parseBackend.parse(getCookie(COOKIE)))
-	.client(() =>
-		parseBackend.parse(
-			new RegExp(`(?:^|; )${COOKIE}=([^;]*)`, "u").exec(document.cookie)?.[1],
-		),
-	);
+	.client(() => backendFromCookies(document.cookie));
 
 export function saveBackend(backend: Backend) {
 	// oxlint-disable-next-line unicorn/no-document-cookie -- the Cookie Store API is not in every browser yet
