@@ -1,5 +1,8 @@
+import { buttonVariants } from "@repo/ui/components/button";
+import { useRouteContext } from "@tanstack/react-router";
 import { useTranslations } from "use-intl";
 
+import { AccountMenu } from "@/components/auth/account-menu";
 import { CartLink } from "@/components/cart/cart-link";
 import { LanguageMenu } from "@/components/locale/language-menu";
 import { LocalizedLink } from "@/i18n/navigation";
@@ -15,6 +18,7 @@ const NAV_LINK = {
 
 export function Header() {
 	const t = useTranslations();
+	const { session } = useRouteContext({ from: "__root__" });
 
 	return (
 		<header className="flex min-h-14 flex-wrap items-stretch justify-between gap-x-4 border-b px-4">
@@ -31,6 +35,13 @@ export function Header() {
 				<BackendSwitch />
 				<LanguageMenu />
 				<CartLink />
+				{session ? (
+					<AccountMenu name={session.user.name} />
+				) : (
+					<LocalizedLink to="/login" className={buttonVariants({ size: "sm" })}>
+						{t("header.signIn")}
+					</LocalizedLink>
+				)}
 			</div>
 		</header>
 	);

@@ -13,6 +13,7 @@ import { IntlProvider } from "use-intl";
 import { Header } from "@/components/layout/header";
 import { loadMessages } from "@/i18n/load-messages";
 import { LocaleProvider } from "@/i18n/provider";
+import { sessionQueryOptions } from "@/lib/auth/session";
 import { getBackend } from "@/lib/backend";
 import { getLocale } from "@/locale";
 
@@ -21,10 +22,16 @@ import styles from "@/styles.css?url";
 export const Route = createRootRouteWithContext<{
 	queryClient: QueryClient;
 }>()({
-	beforeLoad: async () => {
+	beforeLoad: async ({ context }) => {
 		const locale: SupportedLocale = await getLocale();
 		const messages: WebMessages = await loadMessages(locale);
-		return { locale, messages, backend: getBackend() };
+		const backend = getBackend();
+		// read once and kept; signing in or out removes it
+		const session = await context.queryClient.query({
+			...sessionQueryOptions(backend),
+			staleTime: "static",
+		});
+		return { locale, messages, backend, session };
 	},
 	head: () => ({
 		meta: [
