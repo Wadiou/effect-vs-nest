@@ -44,6 +44,10 @@ const tunedRules: DummyRuleMap = {
 const styleRules: DummyRuleMap = {
 	// functions are declared, not assigned to a const
 	"func-style": "off",
+	// a file leads with its main export, and functions are hoisted
+	"no-use-before-define": "off",
+	// `void` marks a promise that is left unawaited on purpose
+	"no-void": "off",
 	// `import { type X }` inline is the style used
 	"import/consistent-type-specifier-style": "off",
 };
