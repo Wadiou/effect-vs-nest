@@ -3,6 +3,7 @@ import { Config, Context, Effect, Layer } from "effect";
 import { appConfig } from "./env/app.config.js";
 import { authConfig } from "./env/auth.config.js";
 import { databaseConfig } from "./env/database.config.js";
+import { storageConfig } from "./env/storage.config.js";
 
 // every setting of the app. A wrong or missing variable fails the layer, so the app does not boot
 export class AppConfig extends Context.Service<AppConfig>()("app/AppConfig", {
@@ -11,6 +12,7 @@ export class AppConfig extends Context.Service<AppConfig>()("app/AppConfig", {
 			app: yield* appConfig,
 			auth: yield* authConfig,
 			database: yield* Config.all(databaseConfig),
+			storage: yield* storageConfig,
 		};
 	}),
 }) {
