@@ -10,6 +10,8 @@
 		"infra:down": "docker compose down",
 		"db:generate": "pnpm --filter @repo/db run generate",
 		"db:migrate": "pnpm --filter @repo/db run migrate",
+		"db:seed:nest": "pnpm --filter @repo/nest run script:seed",
+		"db:seed:effect": "pnpm --filter @repo/effect run script:seed",
 		"check": "ultracite check",
 		"fix": "ultracite fix",
 		"commit": "cz",
