@@ -15,6 +15,11 @@ catalog:
   "@types/node": ^24.19.2
   drizzle-kit: 1.0.0-rc.6
   drizzle-orm: 1.0.0-rc.6
+  react: ^19.3.1
+  react-dom: ^19.3.1
+  "@types/react": ^19.3.3
+  "@types/react-dom": ^19.3.0
+  tailwindcss: ^4.3.5
   turbo: ^2.11.13
   typescript: ^7.0.2
   zod: ^4.6.7
@@ -35,3 +40,6 @@ allowBuilds:
   "@nestjs/core": true
   "@swc/core": true
   protobufjs: true
+
+minimumReleaseAgeExclude:
+  - lucide-react@1.84.0

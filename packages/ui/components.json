@@ -1,0 +1,23 @@
+{
+	"$schema": "https://ui.shadcn.com/schema.json",
+	"style": "base-nova",
+	"rsc": false,
+	"tsx": true,
+	"tailwind": {
+		"config": "",
+		"css": "src/styles/styles.css",
+		"baseColor": "neutral",
+		"cssVariables": true,
+		"prefix": ""
+	},
+	"iconLibrary": "lucide",
+	"rtl": true,
+	"aliases": {
+		"components": "@repo/ui/components",
+		"utils": "cn",
+		"ui": "@repo/ui/components",
+		"lib": "@repo/ui/lib",
+		"hooks": "@repo/ui/hooks"
+	},
+	"registries": {}
+}
