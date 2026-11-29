@@ -3,12 +3,14 @@ import { z } from "zod";
 import { appConfigSchema } from "./env/app.config.js";
 import { authConfigSchema } from "./env/auth.config.js";
 import { databaseConfigSchema } from "./env/database.config.js";
+import { storageConfigSchema } from "./env/storage.config.js";
 
 /** Every group reads the same environment and keeps the variables it needs. */
 const configSchema = z.object({
 	app: appConfigSchema,
 	auth: authConfigSchema,
 	database: databaseConfigSchema,
+	storage: storageConfigSchema,
 });
 
 export type AppConfig = z.output<typeof configSchema>;
