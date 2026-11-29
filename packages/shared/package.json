@@ -3,6 +3,10 @@
 	"private": true,
 	"type": "module",
 	"exports": {
+		"./auth": {
+			"types": "./dist/auth/index.d.ts",
+			"default": "./dist/auth/index.js"
+		},
 		"./i18n": {
 			"types": "./dist/i18n/index.d.ts",
 			"default": "./dist/i18n/index.js"
@@ -15,6 +19,9 @@
 	"scripts": {
 		"build": "tsc",
 		"typecheck": "tsc --noEmit"
+	},
+	"dependencies": {
+		"zod": "catalog:"
 	},
 	"devDependencies": {
 		"@repo/typescript-config": "workspace:*",
