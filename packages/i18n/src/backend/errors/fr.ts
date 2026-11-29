@@ -8,4 +8,10 @@ export const errors: DeepStringify<ErrorsMessages> = {
 	OUT_OF_STOCK: "Stock insuffisant.",
 	ORDER_NOT_FOUND: "Commande introuvable.",
 	ORDER_NOT_CANCELLABLE: "Cette commande ne peut pas être annulée.",
+	UPLOAD_NOT_FOUND: "Envoi introuvable.",
+	UPLOAD_FORBIDDEN: "Vous ne pouvez pas terminer cet envoi.",
+	UPLOAD_EXPIRED: "Cet envoi a expiré.",
+	UPLOAD_VALIDATION_FAILED: "Le fichier n'est pas une image valide.",
+	UPLOAD_INITIATE_FAILED: "Impossible de démarrer l'envoi.",
+	UPLOAD_COMPLETE_FAILED: "Impossible de terminer l'envoi.",
 };

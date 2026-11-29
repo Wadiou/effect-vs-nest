@@ -5,6 +5,12 @@ export const errors = {
 	OUT_OF_STOCK: "Not enough stock.",
 	ORDER_NOT_FOUND: "Order not found.",
 	ORDER_NOT_CANCELLABLE: "This order can't be cancelled.",
+	UPLOAD_NOT_FOUND: "That upload was not found.",
+	UPLOAD_FORBIDDEN: "You can't complete this upload.",
+	UPLOAD_EXPIRED: "This upload has expired.",
+	UPLOAD_VALIDATION_FAILED: "The file is not a valid picture.",
+	UPLOAD_INITIATE_FAILED: "Could not start the upload.",
+	UPLOAD_COMPLETE_FAILED: "Could not complete the upload.",
 } as const;
 
 export type ErrorsMessages = typeof errors;

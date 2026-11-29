@@ -7,4 +7,6 @@ export const success: DeepStringify<SuccessMessages> = {
 	PRODUCT_UPDATED: "Produit mis à jour.",
 	ORDER_PLACED: "Commande passée.",
 	ORDER_CANCELLED: "Commande annulée.",
+	UPLOAD_INITIATED: "Envoi démarré.",
+	UPLOAD_COMPLETED: "Image enregistrée.",
 };
