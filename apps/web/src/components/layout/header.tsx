@@ -1,0 +1,35 @@
+import { useTranslations } from "use-intl";
+
+import { LanguageMenu } from "@/components/locale/language-menu";
+import { LocalizedLink } from "@/i18n/navigation";
+
+import { BackendSwitch } from "./backend-switch";
+
+export function Header() {
+	const t = useTranslations();
+
+	return (
+		<header className="flex min-h-14 flex-wrap items-stretch justify-between gap-x-4 border-b px-4">
+			<LocalizedLink to="/" className="self-center leading-tight">
+				<div className="font-semibold">{t("app.name")}</div>
+				<div className="text-muted-foreground text-xs">{t("app.tagline")}</div>
+			</LocalizedLink>
+			<nav aria-label={t("header.pages")} className="flex items-stretch gap-2">
+				<LocalizedLink
+					to="/"
+					className="text-muted-foreground flex items-center border-b-2 border-transparent px-4"
+					activeProps={{
+						className: "border-primary font-medium text-foreground",
+					}}
+					activeOptions={{ exact: true }}
+				>
+					{t("header.shop")}
+				</LocalizedLink>
+			</nav>
+			<div className="flex flex-wrap items-center gap-2 py-1.5">
+				<BackendSwitch />
+				<LanguageMenu />
+			</div>
+		</header>
+	);
+}

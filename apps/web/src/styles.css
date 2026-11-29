@@ -1,0 +1,4 @@
+@import "@repo/ui/styles.css";
+
+/* the shared components are scanned by that file. The classes used here are scanned here */
+@source "./**/*.{ts,tsx}";
