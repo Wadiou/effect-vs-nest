@@ -1,6 +1,6 @@
 import type { DrizzleService } from "./drizzle.service.js";
 
-const TRUNCATE_PUBLIC_SCHEMA_SQL = `
+export const TRUNCATE_PUBLIC_SCHEMA_SQL = `
   DO $$ DECLARE
     r RECORD;
   BEGIN
