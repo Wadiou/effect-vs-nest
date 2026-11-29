@@ -66,6 +66,26 @@ describe("HTTP", () => {
 			.expect(403);
 	});
 
+	it("lets an account save its language, and only a known one", async () => {
+		const agent = request.agent(app.getHttpServer());
+		await agent
+			.post("/api/auth/sign-up/email")
+			.send({
+				name: "Test",
+				email: `${crypto.randomUUID()}@test.dev`,
+				password: "password1234",
+			})
+			.expect(200);
+		const update = (locale: string) =>
+			agent
+				.post("/api/auth/update-user")
+				.set("origin", "http://localhost:4000")
+				.send({ locale });
+
+		await update("fr").expect(200);
+		await update("de").expect(400);
+	});
+
 	it("answers 422 for a wrong input", async () => {
 		const response = await server().get("/products/not-a-uuid").expect(422);
 
