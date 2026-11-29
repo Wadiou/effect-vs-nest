@@ -2,6 +2,7 @@ import { oc } from "@orpc/contract";
 import { openapi } from "@orpc/openapi";
 
 import { wrappedError, wrappedResponse } from "../utils/response.schema.js";
+import { productImageContract } from "./product-image.contract.js";
 import {
 	createProductInput,
 	listProductsInput,
@@ -62,4 +63,6 @@ export const productsContract = oc
 				NOT_FOUND: notFound,
 			})
 			.output(wrappedResponse(productSchema)),
+
+		image: productImageContract,
 	});
