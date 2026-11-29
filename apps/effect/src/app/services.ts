@@ -3,6 +3,7 @@ import { Layer } from "effect";
 import { Translator } from "@/http/i18n/translator.js";
 import { BetterAuth } from "@/modules/auth/auth.js";
 import { OrdersService } from "@/modules/orders/management/orders.service.js";
+import { ProductImageService } from "@/modules/products/image/product-image.service.js";
 import { ProductsService } from "@/modules/products/management/products.service.js";
 import { AppConfig } from "@/platform/config/app-config.js";
 import { Db } from "@/platform/db/db.js";
@@ -20,6 +21,7 @@ const Infrastructure = Layer.mergeAll(
 const Features = Layer.mergeAll(
 	BetterAuth.layer,
 	ProductsService.layer,
+	ProductImageService.layer,
 	OrdersService.layer,
 );
 

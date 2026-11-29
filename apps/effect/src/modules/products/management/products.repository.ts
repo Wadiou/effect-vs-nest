@@ -75,6 +75,18 @@ export class ProductsRepository extends Context.Service<ProductsRepository>()(
 					return row;
 				}),
 
+				setImageKey: Effect.fn("ProductsRepository.setImageKey")(
+					function* setImageKey(id: string, imageKey: string) {
+						const [row] = yield* db
+							.update(product)
+							.set({ imageKey })
+							.where(eq(product.id, id))
+							.returning()
+							.pipe(Effect.orDie);
+						return row;
+					},
+				),
+
 				update: Effect.fn("ProductsRepository.update")(function* update(
 					id: string,
 					changes: Omit<UpdateProductInput, "id">,

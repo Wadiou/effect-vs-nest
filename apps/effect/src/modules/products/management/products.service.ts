@@ -44,6 +44,17 @@ export class ProductsService extends Context.Service<ProductsService>()(
 					return yield* repository.insert(input);
 				}),
 
+				// saves which file in storage is the picture
+				setImageKey: Effect.fn("ProductsService.setImageKey")(
+					function* setImageKey(id: string, imageKey: string) {
+						const row = yield* repository.setImageKey(id, imageKey);
+						if (!row) {
+							return yield* new ProductNotFound();
+						}
+						return row;
+					},
+				),
+
 				update: Effect.fn("ProductsService.update")(function* update({
 					id,
 					...changes
