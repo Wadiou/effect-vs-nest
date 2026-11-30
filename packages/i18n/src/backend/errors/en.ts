@@ -1,6 +1,7 @@
 export const errors = {
 	UNAUTHORIZED: "You must be logged in to perform this action.",
 	FORBIDDEN: "You do not have permission to perform this action.",
+	TOO_MANY_REQUESTS: "Too many requests. Try again in a moment.",
 	PRODUCT_NOT_FOUND: "Product not found.",
 	OUT_OF_STOCK: "Not enough stock.",
 	ORDER_NOT_FOUND: "Order not found.",

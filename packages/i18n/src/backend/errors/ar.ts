@@ -4,6 +4,7 @@ import type { ErrorsMessages } from "./en.js";
 export const errors: DeepStringify<ErrorsMessages> = {
 	UNAUTHORIZED: "يجب تسجيل الدخول للقيام بهذا الإجراء.",
 	FORBIDDEN: "ليس لديك الصلاحية للقيام بهذا الإجراء.",
+	TOO_MANY_REQUESTS: "طلبات كثيرة جداً. حاول مرة أخرى بعد قليل.",
 	PRODUCT_NOT_FOUND: "المنتج غير موجود.",
 	OUT_OF_STOCK: "الكمية المتوفرة غير كافية.",
 	ORDER_NOT_FOUND: "الطلب غير موجود.",

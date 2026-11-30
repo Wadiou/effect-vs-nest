@@ -4,6 +4,7 @@ import type { ErrorsMessages } from "./en.js";
 export const errors: DeepStringify<ErrorsMessages> = {
 	UNAUTHORIZED: "Vous devez être connecté pour effectuer cette action.",
 	FORBIDDEN: "Vous n'avez pas l'autorisation d'effectuer cette action.",
+	TOO_MANY_REQUESTS: "Trop de requêtes. Réessayez dans un instant.",
 	PRODUCT_NOT_FOUND: "Produit introuvable.",
 	OUT_OF_STOCK: "Stock insuffisant.",
 	ORDER_NOT_FOUND: "Commande introuvable.",
