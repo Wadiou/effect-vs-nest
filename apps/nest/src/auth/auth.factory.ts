@@ -13,6 +13,7 @@ import type { PinoLogger } from "nestjs-pino";
 
 import type { AppConfig } from "@/config/load-config.js";
 import type { DrizzleService } from "@/drizzle/drizzle.service.js";
+import type { EmailsService } from "@/email/sending/emails.service.js";
 import type { RateLimitService } from "@/rate-limit/rate-limit.service.js";
 
 export interface AuthDeps {
@@ -20,11 +21,18 @@ export interface AuthDeps {
 	drizzle: DrizzleService;
 	logger: PinoLogger;
 	rateLimit: RateLimitService;
+	emails: EmailsService;
 }
 
 export type Auth = ReturnType<typeof createAuth>;
 
-export function createAuth({ config, drizzle, logger, rateLimit }: AuthDeps) {
+export function createAuth({
+	config,
+	drizzle,
+	logger,
+	rateLimit,
+	emails,
+}: AuthDeps) {
 	logger.setContext("BetterAuth");
 
 	return betterAuth({
@@ -59,6 +67,18 @@ export function createAuth({ config, drizzle, logger, rateLimit }: AuthDeps) {
 										: DEFAULT_LOCALE,
 							},
 						};
+					},
+					after: async (created) => {
+						const { locale } = created;
+						await emails.send({
+							type: "welcome",
+							to: created.email,
+							locale:
+								typeof locale === "string" && isValidLocale(locale)
+									? locale
+									: DEFAULT_LOCALE,
+							props: { name: created.name },
+						});
 					},
 				},
 			},
