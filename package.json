@@ -5,6 +5,8 @@
 	"scripts": {
 		"build": "turbo build",
 		"dev": "turbo dev",
+		"dev:stack": "turbo dev db:studio email:dev --ui=tui",
+		"setup": "pnpm infra:up && pnpm build && pnpm db:migrate && pnpm db:migrate:test && pnpm db:seed:nest",
 		"typecheck": "turbo typecheck",
 		"infra:up": "docker compose up -d --wait && docker compose wait storage-setup",
 		"infra:down": "docker compose down",
