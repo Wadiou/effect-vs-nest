@@ -12,6 +12,7 @@ export default {
 				"effect",
 				"contract",
 				"db",
+				"email",
 				"fixtures",
 				"i18n",
 				"shared",
