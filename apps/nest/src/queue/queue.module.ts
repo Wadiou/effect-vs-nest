@@ -10,8 +10,13 @@ import { APP_CONFIG } from "@/di/injection-tokens.js";
 		BullModule.forRootAsync({
 			inject: [APP_CONFIG],
 			useFactory: (config: AppConfig) => ({
-				// BullMQ needs `maxRetriesPerRequest: null`
-				connection: { url: config.redis.url, maxRetriesPerRequest: null },
+				connection: {
+					url: config.redis.url,
+					// BullMQ's workers need this
+					maxRetriesPerRequest: null,
+					// adding a job fails at once while Redis is away, instead of waiting for it
+					enableOfflineQueue: false,
+				},
 			}),
 		}),
 	],
