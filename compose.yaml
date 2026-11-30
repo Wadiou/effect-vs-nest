@@ -56,6 +56,30 @@ services:
       timeout: 3s
       retries: 15
 
+  # catches the emails; read them at http://localhost:8035
+  mailpit:
+    image: axllent/mailpit:v1
+    ports:
+      - "1035:1025"
+      - "8035:8025"
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://localhost:8025/livez"]
+      interval: 2s
+      timeout: 3s
+      retries: 15
+
+  # read by the tests
+  mailpit-test:
+    image: axllent/mailpit:v1
+    ports:
+      - "1036:1025"
+      - "8036:8025"
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://localhost:8025/livez"]
+      interval: 2s
+      timeout: 3s
+      retries: 15
+
   # S3-compatible blob storage for the product pictures
   storage:
     image: versity/versitygw:v1.11.0
