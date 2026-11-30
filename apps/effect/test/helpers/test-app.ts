@@ -13,13 +13,17 @@ import { createAuthHandler } from "@/http/auth-handler.js";
 import type { Role } from "@/http/orpc.js";
 import { createRpcHandler } from "@/http/rpc.js";
 import { BetterAuth } from "@/modules/auth/auth.js";
+import { EmailWorker } from "@/modules/email/email.worker.js";
 import { Db } from "@/platform/db/db.js";
 
 /** The real services on the test database, the real router in the Hono app, and helpers to sign in. */
 export async function createTestApp() {
 	const scope = await Effect.runPromise(Scope.make());
 	const services = await Effect.runPromise(
-		Layer.buildWithScope(ServicesLayer, scope),
+		Layer.buildWithScope(
+			EmailWorker.pipe(Layer.provideMerge(ServicesLayer)),
+			scope,
+		),
 	);
 	const app = createApp(
 		{ webOrigin: "http://localhost:4000" },

@@ -6,6 +6,7 @@ import { type Services, ServicesLayer } from "@/app/services.js";
 import { createApp } from "@/http/app.js";
 import { createAuthHandler } from "@/http/auth-handler.js";
 import { createRpcHandler } from "@/http/rpc.js";
+import { EmailWorker } from "@/modules/email/email.worker.js";
 import { AppConfig } from "@/platform/config/app-config.js";
 
 // building this layer starts the HTTP server, and closing it stops the server
@@ -32,4 +33,5 @@ const Server = Layer.effectDiscard(
 	}),
 );
 
-run(Server.pipe(Layer.provide(ServicesLayer)));
+// the email worker runs in the same process as the server
+run(Layer.mergeAll(Server, EmailWorker).pipe(Layer.provide(ServicesLayer)));
