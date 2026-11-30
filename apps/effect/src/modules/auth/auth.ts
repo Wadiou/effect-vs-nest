@@ -6,7 +6,7 @@ import {
 	RATE_LIMIT_WINDOW_SECONDS,
 	USER_ADDITIONAL_FIELDS,
 } from "@repo/shared/auth";
-import { DEFAULT_LOCALE } from "@repo/shared/i18n";
+import { DEFAULT_LOCALE, isValidLocale } from "@repo/shared/i18n";
 import { betterAuth } from "better-auth";
 import { testUtils } from "better-auth/plugins";
 import { drizzle } from "drizzle-orm/node-postgres";
@@ -15,6 +15,7 @@ import type { RateLimiter } from "effect/persistence";
 import { Pool } from "pg";
 
 import { localeFromCookie } from "@/http/i18n/locale.js";
+import { EmailsService } from "@/modules/email/sending/emails.service.js";
 import { AppConfig } from "@/platform/config/app-config.js";
 import { countHit } from "@/platform/rate-limit/rate-limit.js";
 
@@ -33,10 +34,12 @@ const createAuth = ({
 	config,
 	pool,
 	services,
+	emails,
 }: {
 	readonly config: AppConfig["Service"];
 	readonly pool: Pool;
 	readonly services: Context.Context<RateLimiter.RateLimiter>;
+	readonly emails: EmailsService["Service"];
 }) => {
 	const { app } = config;
 	// runs an effect from inside Better Auth, under the span of the request when there is one
@@ -94,6 +97,20 @@ const createAuth = ({
 								DEFAULT_LOCALE,
 						},
 					}),
+					after: async (created) => {
+						const { locale } = created;
+						await run(
+							emails.send({
+								type: "welcome",
+								to: created.email,
+								locale:
+									typeof locale === "string" && isValidLocale(locale)
+										? locale
+										: DEFAULT_LOCALE,
+								props: { name: created.name },
+							}),
+						);
+					},
 				},
 			},
 		},
@@ -144,7 +161,8 @@ export class BetterAuth extends Context.Service<BetterAuth, Auth>()(
 				pool,
 				// the loggers and the limiter the callbacks run with
 				services: yield* Effect.context<RateLimiter.RateLimiter>(),
+				emails: yield* EmailsService,
 			});
 		}),
-	);
+	).pipe(Layer.provide(EmailsService.layer));
 }
