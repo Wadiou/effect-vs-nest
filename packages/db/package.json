@@ -12,7 +12,8 @@
 		"build": "tsc -p tsconfig.build.json",
 		"typecheck": "tsc",
 		"generate": "drizzle-kit generate",
-		"migrate": "drizzle-kit migrate"
+		"migrate": "drizzle-kit migrate",
+		"db:studio": "drizzle-kit studio"
 	},
 	"dependencies": {
 		"@repo/shared": "workspace:*",
