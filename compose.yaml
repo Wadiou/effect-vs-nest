@@ -34,6 +34,28 @@ services:
       timeout: 3s
       retries: 15
 
+  # counts requests for the rate limits
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6390:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 2s
+      timeout: 3s
+      retries: 15
+
+  # emptied by the tests
+  redis-test:
+    image: redis:7-alpine
+    ports:
+      - "6391:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 2s
+      timeout: 3s
+      retries: 15
+
   # S3-compatible blob storage for the product pictures
   storage:
     image: versity/versitygw:v1.11.0
