@@ -1,0 +1,32 @@
+{
+	"name": "@repo/email",
+	"private": true,
+	"type": "module",
+	"exports": {
+		"./render": {
+			"types": "./dist/render.d.ts",
+			"default": "./dist/render.js"
+		}
+	},
+	"scripts": {
+		"build": "tsc",
+		"typecheck": "tsc --noEmit",
+		"email:dev": "email dev --dir src/templates/preview -p 4003"
+	},
+	"dependencies": {
+		"@repo/fixtures": "workspace:*",
+		"@repo/i18n": "workspace:*",
+		"@repo/shared": "workspace:*",
+		"react": "catalog:",
+		"react-dom": "catalog:",
+		"react-email": "^6.11.0"
+	},
+	"devDependencies": {
+		"@react-email/ui": "^6.11.0",
+		"@repo/typescript-config": "workspace:*",
+		"@types/node": "catalog:",
+		"@types/react": "catalog:",
+		"@types/react-dom": "catalog:",
+		"typescript": "catalog:"
+	}
+}
