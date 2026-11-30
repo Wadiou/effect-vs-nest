@@ -1,8 +1,9 @@
 import { Input } from "@repo/ui/components/input";
-import { Label } from "@repo/ui/components/label";
 import type { ComponentProps } from "react";
 
-export function AuthField({
+import { Field } from "./field";
+
+export function InputField({
 	label,
 	error,
 	...input
@@ -12,12 +13,8 @@ export function AuthField({
 	error: string | undefined;
 }) {
 	return (
-		<div className="grid gap-2">
-			<Label htmlFor={input.id}>{label}</Label>
+		<Field id={input.id} label={label} error={error}>
 			<Input aria-invalid={error !== undefined} {...input} />
-			{error === undefined ? null : (
-				<span className="text-destructive text-xs">{error}</span>
-			)}
-		</div>
+		</Field>
 	);
 }

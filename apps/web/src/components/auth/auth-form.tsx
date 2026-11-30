@@ -4,12 +4,11 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useRouteContext, useRouter } from "@tanstack/react-router";
 import { useTranslations } from "use-intl";
 
+import { InputField } from "@/components/form/input-field";
 import { ErrorAlert } from "@/components/layout/error-alert";
 import { LocalizedLink, useLocalizedNavigate } from "@/i18n/navigation";
 import { authClients } from "@/lib/auth/client";
 import { useAuthSchema } from "@/lib/validations/auth";
-
-import { AuthField } from "./auth-field";
 
 type Mode = "login" | "signup";
 
@@ -89,7 +88,7 @@ export function AuthForm({
 				{signUp ? (
 					<form.Field name="name">
 						{(field) => (
-							<AuthField
+							<InputField
 								id="name"
 								autoComplete="name"
 								label={t("auth.name")}
@@ -105,7 +104,7 @@ export function AuthForm({
 				) : null}
 				<form.Field name="email">
 					{(field) => (
-						<AuthField
+						<InputField
 							id="email"
 							type="email"
 							dir="ltr"
@@ -122,7 +121,7 @@ export function AuthForm({
 				</form.Field>
 				<form.Field name="password">
 					{(field) => (
-						<AuthField
+						<InputField
 							id="password"
 							type="password"
 							dir="ltr"
