@@ -3,6 +3,7 @@ import { z } from "zod";
 import { appConfigSchema } from "./env/app.config.js";
 import { authConfigSchema } from "./env/auth.config.js";
 import { databaseConfigSchema } from "./env/database.config.js";
+import { redisConfigSchema } from "./env/redis.config.js";
 import { storageConfigSchema } from "./env/storage.config.js";
 
 /** Every group reads the same environment and keeps the variables it needs. */
@@ -10,6 +11,7 @@ const configSchema = z.object({
 	app: appConfigSchema,
 	auth: authConfigSchema,
 	database: databaseConfigSchema,
+	redis: redisConfigSchema,
 	storage: storageConfigSchema,
 });
 
