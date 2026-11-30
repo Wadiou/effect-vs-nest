@@ -13,3 +13,9 @@ export class Forbidden extends ClientError<"FORBIDDEN"> {
 		super("FORBIDDEN", "FORBIDDEN");
 	}
 }
+
+export class TooManyRequests extends ClientError<"TOO_MANY_REQUESTS"> {
+	constructor() {
+		super("TOO_MANY_REQUESTS", "TOO_MANY_REQUESTS");
+	}
+}

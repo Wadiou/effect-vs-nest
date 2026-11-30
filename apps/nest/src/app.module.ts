@@ -1,5 +1,7 @@
 import { Module } from "@nestjs/common";
-import { APP_FILTER } from "@nestjs/core";
+import { APP_FILTER, APP_GUARD } from "@nestjs/core";
+import { ThrottlerGuard, ThrottlerModule } from "@nestjs/throttler";
+import { GLOBAL_THROTTLE } from "@repo/shared/auth";
 import { DEFAULT_LOCALE } from "@repo/shared/i18n";
 import {
 	AcceptLanguageResolver,
@@ -9,7 +11,7 @@ import {
 import { LoggerModule } from "nestjs-pino";
 
 import { BetterAuthModule } from "@/auth/auth.module.js";
-import { AuthErrorFilter } from "@/common/filters/auth-error.filter.js";
+import { GuardErrorFilter } from "@/common/filters/guard-error.filter.js";
 import { I18nTsLoader } from "@/common/i18n/i18n-ts.loader.js";
 import { UserSessionLocaleResolver } from "@/common/i18n/user-session-locale.resolver.js";
 import { AppConfigModule } from "@/config/app-config.module.js";
@@ -23,6 +25,9 @@ import { DrizzleModule } from "@/drizzle/drizzle.module.js";
 import { OrdersModule } from "@/orders/orders.module.js";
 import { OrpcModule } from "@/orpc/orpc.module.js";
 import { ProductsModule } from "@/products/products.module.js";
+import { RateLimitModule } from "@/rate-limit/rate-limit.module.js";
+import { RateLimitService } from "@/rate-limit/rate-limit.service.js";
+import { RedisModule } from "@/redis/redis.module.js";
 import { TelemetryModule } from "@/telemetry/telemetry.module.js";
 
 import { AppController } from "./app.controller.js";
@@ -51,12 +56,27 @@ import { AppController } from "./app.controller.js";
 			}),
 		}),
 		DrizzleModule,
+		RedisModule,
+		RateLimitModule,
+		ThrottlerModule.forRootAsync({
+			inject: [RateLimitService],
+			useFactory: (storage: RateLimitService) => ({
+				throttlers: [
+					{ ttl: GLOBAL_THROTTLE.ttlMs, limit: GLOBAL_THROTTLE.limit },
+				],
+				storage,
+			}),
+		}),
 		OrpcModule,
 		BetterAuthModule,
 		ProductsModule,
 		OrdersModule,
 	],
 	controllers: [AppController],
-	providers: [{ provide: APP_FILTER, useClass: AuthErrorFilter }],
+	providers: [
+		// counts before the auth guard asks for a session
+		{ provide: APP_GUARD, useClass: ThrottlerGuard },
+		{ provide: APP_FILTER, useClass: GuardErrorFilter },
+	],
 })
 export class AppModule {}

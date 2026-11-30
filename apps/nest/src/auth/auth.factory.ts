@@ -1,7 +1,11 @@
 import { drizzleAdapter } from "@better-auth/drizzle-adapter/relations-v2";
 import { i18n, locales } from "@better-auth/i18n";
 import { account, session, user, verification } from "@repo/db";
-import { USER_ADDITIONAL_FIELDS } from "@repo/shared/auth";
+import {
+	AUTH_RATE_LIMIT_MAX,
+	RATE_LIMIT_WINDOW_SECONDS,
+	USER_ADDITIONAL_FIELDS,
+} from "@repo/shared/auth";
 import { DEFAULT_LOCALE, isValidLocale } from "@repo/shared/i18n";
 import { betterAuth } from "better-auth";
 import { testUtils } from "better-auth/plugins";
@@ -9,16 +13,18 @@ import type { PinoLogger } from "nestjs-pino";
 
 import type { AppConfig } from "@/config/load-config.js";
 import type { DrizzleService } from "@/drizzle/drizzle.service.js";
+import type { RateLimitService } from "@/rate-limit/rate-limit.service.js";
 
 export interface AuthDeps {
 	config: AppConfig;
 	drizzle: DrizzleService;
 	logger: PinoLogger;
+	rateLimit: RateLimitService;
 }
 
 export type Auth = ReturnType<typeof createAuth>;
 
-export function createAuth({ config, drizzle, logger }: AuthDeps) {
+export function createAuth({ config, drizzle, logger, rateLimit }: AuthDeps) {
 	logger.setContext("BetterAuth");
 
 	return betterAuth({
@@ -30,6 +36,11 @@ export function createAuth({ config, drizzle, logger }: AuthDeps) {
 			schema: { user, session, account, verification },
 		}),
 		emailAndPassword: { enabled: true },
+		rateLimit: {
+			window: RATE_LIMIT_WINDOW_SECONDS,
+			max: AUTH_RATE_LIMIT_MAX,
+			customStorage: rateLimit,
+		},
 		user: { additionalFields: USER_ADDITIONAL_FIELDS },
 		databaseHooks: {
 			user: {
