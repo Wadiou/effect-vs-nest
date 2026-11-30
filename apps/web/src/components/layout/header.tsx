@@ -8,13 +8,7 @@ import { LanguageMenu } from "@/components/locale/language-menu";
 import { LocalizedLink } from "@/i18n/navigation";
 
 import { BackendSwitch } from "./backend-switch";
-
-const NAV_LINK = {
-	className: "flex items-center border-b-2 px-4",
-	activeProps: { className: "border-primary font-medium text-foreground" },
-	// not in `className`, where it would win over the active colors
-	inactiveProps: { className: "border-transparent text-muted-foreground" },
-};
+import { NAV_LINK } from "./nav-link";
 
 export function Header() {
 	const t = useTranslations();
@@ -41,7 +35,10 @@ export function Header() {
 				<LanguageMenu />
 				<CartLink />
 				{session ? (
-					<AccountMenu name={session.user.name} />
+					<AccountMenu
+						name={session.user.name}
+						isAdmin={session.user.role === "admin"}
+					/>
 				) : (
 					<LocalizedLink to="/login" className={buttonVariants({ size: "sm" })}>
 						{t("header.signIn")}

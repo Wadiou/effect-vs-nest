@@ -7,9 +7,11 @@ import {
 	HeadContent,
 	Outlet,
 	Scripts,
+	useMatch,
 } from "@tanstack/react-router";
 import { IntlProvider } from "use-intl";
 
+import { AdminHeader } from "@/components/layout/admin-header";
 import { Header } from "@/components/layout/header";
 import { loadMessages } from "@/i18n/load-messages";
 import { LocaleProvider } from "@/i18n/provider";
@@ -47,6 +49,11 @@ export const Route = createRootRouteWithContext<{
 function RootDocument() {
 	const { locale, messages } = Route.useRouteContext();
 	const direction = LOCALE_TEXT_DIRECTION[locale];
+	// the admin area has its own header
+	const admin = useMatch({
+		from: "/{-$locale}/_authed/admin",
+		shouldThrow: false,
+	});
 
 	return (
 		<html lang={locale} dir={direction}>
@@ -57,7 +64,7 @@ function RootDocument() {
 				<IntlProvider locale={locale} messages={messages} timeZone="UTC">
 					<DirectionProvider direction={direction}>
 						<LocaleProvider>
-							<Header />
+							{admin ? <AdminHeader /> : <Header />}
 							<Outlet />
 						</LocaleProvider>
 					</DirectionProvider>
