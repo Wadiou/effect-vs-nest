@@ -22,9 +22,11 @@ import {
 } from "@/config/pino-http.config.js";
 import { APP_CONFIG } from "@/di/injection-tokens.js";
 import { DrizzleModule } from "@/drizzle/drizzle.module.js";
+import { EmailModule } from "@/email/email.module.js";
 import { OrdersModule } from "@/orders/orders.module.js";
 import { OrpcModule } from "@/orpc/orpc.module.js";
 import { ProductsModule } from "@/products/products.module.js";
+import { QueueModule } from "@/queue/queue.module.js";
 import { RateLimitModule } from "@/rate-limit/rate-limit.module.js";
 import { RateLimitService } from "@/rate-limit/rate-limit.service.js";
 import { RedisModule } from "@/redis/redis.module.js";
@@ -57,6 +59,8 @@ import { AppController } from "./app.controller.js";
 		}),
 		DrizzleModule,
 		RedisModule,
+		QueueModule,
+		EmailModule,
 		RateLimitModule,
 		ThrottlerModule.forRootAsync({
 			inject: [RateLimitService],

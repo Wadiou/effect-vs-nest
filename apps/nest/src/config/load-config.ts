@@ -3,6 +3,7 @@ import { z } from "zod";
 import { appConfigSchema } from "./env/app.config.js";
 import { authConfigSchema } from "./env/auth.config.js";
 import { databaseConfigSchema } from "./env/database.config.js";
+import { emailConfigSchema } from "./env/email.config.js";
 import { redisConfigSchema } from "./env/redis.config.js";
 import { storageConfigSchema } from "./env/storage.config.js";
 
@@ -11,6 +12,7 @@ const configSchema = z.object({
 	app: appConfigSchema,
 	auth: authConfigSchema,
 	database: databaseConfigSchema,
+	email: emailConfigSchema,
 	redis: redisConfigSchema,
 	storage: storageConfigSchema,
 });
