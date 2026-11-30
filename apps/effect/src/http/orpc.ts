@@ -1,5 +1,6 @@
 import { middlewareGen, type WithEffectContext } from "@orpc/effect";
 import { implement } from "@orpc/server";
+import type { ResponseHeadersPluginContext } from "@orpc/server/plugins";
 import { contract } from "@repo/contract";
 import { Context, Effect } from "effect";
 
@@ -9,9 +10,12 @@ import { makeWrapErrors } from "@/http/errors/wrap.js";
 import { Translator } from "@/http/i18n/translator.js";
 import { BetterAuth } from "@/modules/auth/auth.js";
 
+import { throttle } from "./throttle.js";
+
 export type Role = "customer" | "admin";
 
-export interface ServerContext extends WithEffectContext<Services> {
+export interface ServerContext
+	extends WithEffectContext<Services>, ResponseHeadersPluginContext {
 	headers: Headers;
 }
 
@@ -25,7 +29,8 @@ export const requestContext = (
 	"effect/wrap": makeWrapErrors(Context.get(services, Translator)),
 });
 
-const base = implement(contract).$context<ServerContext>();
+// every procedure counts its request first, so the limit also protects the login check
+const base = implement(contract).$context<ServerContext>().use(throttle);
 
 export const anonymous = base;
 

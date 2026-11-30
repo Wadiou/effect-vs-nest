@@ -6,6 +6,7 @@ import {
 	onError,
 	ValidationError,
 } from "@orpc/server";
+import { ResponseHeadersPlugin } from "@orpc/server/plugins";
 import { ZodToJsonSchemaConverter } from "@orpc/zod";
 import { Context, Effect, Option, Tracer } from "effect";
 import { z } from "zod";
@@ -72,6 +73,8 @@ export const createRpcHandler = (
 ): HandleRpc => {
 	const rpc = new OpenAPIHandler<ServerContext>(router, {
 		plugins: [
+			// lets a middleware set headers on the response, errors included
+			new ResponseHeadersPlugin(),
 			// a query string holds only text, so this turns it into the types of the schema
 			new SmartCoercionHandlerPlugin({
 				converters: [new ZodToJsonSchemaConverter()],

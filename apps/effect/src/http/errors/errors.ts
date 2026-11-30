@@ -18,3 +18,11 @@ export class Forbidden
 	readonly httpCode = "FORBIDDEN";
 	readonly code = "FORBIDDEN";
 }
+
+export class TooManyRequests
+	extends Data.TaggedError("TooManyRequests")
+	implements ClientError<"TOO_MANY_REQUESTS">
+{
+	readonly httpCode = "TOO_MANY_REQUESTS";
+	readonly code = "TOO_MANY_REQUESTS";
+}

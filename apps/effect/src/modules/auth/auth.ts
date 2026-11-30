@@ -1,16 +1,22 @@
 import { drizzleAdapter } from "@better-auth/drizzle-adapter/relations-v2";
 import { i18n, locales } from "@better-auth/i18n";
 import { account, relations, session, user, verification } from "@repo/db";
-import { USER_ADDITIONAL_FIELDS } from "@repo/shared/auth";
+import {
+	AUTH_RATE_LIMIT_MAX,
+	RATE_LIMIT_WINDOW_SECONDS,
+	USER_ADDITIONAL_FIELDS,
+} from "@repo/shared/auth";
 import { DEFAULT_LOCALE } from "@repo/shared/i18n";
 import { betterAuth } from "better-auth";
 import { testUtils } from "better-auth/plugins";
 import { drizzle } from "drizzle-orm/node-postgres";
-import { Context, Effect, Layer, Redacted } from "effect";
+import { Context, Duration, Effect, Layer, Redacted } from "effect";
+import type { RateLimiter } from "effect/persistence";
 import { Pool } from "pg";
 
 import { localeFromCookie } from "@/http/i18n/locale.js";
 import { AppConfig } from "@/platform/config/app-config.js";
+import { countHit } from "@/platform/rate-limit/rate-limit.js";
 
 import { authRequestSpan } from "./request-span.js";
 
@@ -30,11 +36,13 @@ const createAuth = ({
 }: {
 	readonly config: AppConfig["Service"];
 	readonly pool: Pool;
-	readonly services: Context.Context<never>;
+	readonly services: Context.Context<RateLimiter.RateLimiter>;
 }) => {
 	const { app } = config;
 	// runs an effect from inside Better Auth, under the span of the request when there is one
-	const run = async (effect: Effect.Effect<void>) => {
+	const run = async <A>(
+		effect: Effect.Effect<A, never, RateLimiter.RateLimiter>,
+	) => {
 		const span = authRequestSpan.getStore();
 		return Effect.runPromiseWith(services)(
 			span ? Effect.withParentSpan(effect, span) : effect,
@@ -50,6 +58,29 @@ const createAuth = ({
 			schema: { user, session, account, verification },
 		}),
 		emailAndPassword: { enabled: true },
+		rateLimit: {
+			// said here: Better Auth's default reads NODE_ENV once, when it is imported
+			enabled: app.nodeEnv === "production",
+			window: RATE_LIMIT_WINDOW_SECONDS,
+			max: AUTH_RATE_LIMIT_MAX,
+			customStorage: {
+				consume: async (key: string, rule: { window: number; max: number }) =>
+					run(
+						countHit({
+							// apart from the counts of the procedures
+							key: `auth:${key}`,
+							limit: rule.max,
+							window: Duration.seconds(rule.window),
+						}).pipe(
+							// the shape Better Auth expects back
+							Effect.map((retryAfter) => ({
+								allowed: retryAfter === undefined,
+								retryAfter: retryAfter ?? null,
+							})),
+						),
+					),
+			},
+		},
 		user: { additionalFields: USER_ADDITIONAL_FIELDS },
 		databaseHooks: {
 			user: {
@@ -111,8 +142,8 @@ export class BetterAuth extends Context.Service<BetterAuth, Auth>()(
 			return createAuth({
 				config,
 				pool,
-				// the loggers the callbacks run with
-				services: yield* Effect.context(),
+				// the loggers and the limiter the callbacks run with
+				services: yield* Effect.context<RateLimiter.RateLimiter>(),
 			});
 		}),
 	);
