@@ -14,9 +14,17 @@ export class EmailsService extends Context.Service<EmailsService>()(
 			});
 
 			return {
-				// puts an email in the queue; the request does not wait for it to be sent
+				// puts an email in the queue; the request does not wait for it to be sent. A failure is only
+				// logged, so signing up and ordering still work while Redis is away
 				send: Effect.fn("EmailsService.send")(function* send(email: EmailJob) {
-					yield* Effect.promise(async () => queue.add(EMAIL_JOB_NAME, email));
+					yield* Effect.promise(async () =>
+						queue.add(EMAIL_JOB_NAME, email),
+					).pipe(
+						Effect.ignoreCause({
+							log: "Error",
+							message: `The ${email.type} email was not queued`,
+						}),
+					);
 				}),
 			};
 		}),

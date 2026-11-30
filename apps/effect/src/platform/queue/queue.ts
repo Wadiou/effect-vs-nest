@@ -11,7 +11,8 @@ export const queueConnection = redisConfig.url.pipe(
 	})),
 );
 
-// opens a BullMQ queue, and closes it when the app stops
+// opens a BullMQ queue, and closes it when the app stops. Adding a job fails at once while Redis is
+// away, instead of waiting for it
 export const openQueue = (
 	name: string,
 	options?: Omit<QueueOptions, "connection">,
@@ -20,7 +21,10 @@ export const openQueue = (
 	Effect.acquireRelease(
 		Effect.gen(function* open() {
 			const connection = yield* queueConnection;
-			const queue = new Queue(name, { ...options, connection });
+			const queue = new Queue(name, {
+				...options,
+				connection: { ...connection, enableOfflineQueue: false },
+			});
 			const run = Effect.runPromiseWith(yield* Effect.context());
 			// an "error" event, like a lost connection, goes to the app's logs
 			queue.on("error", (error) => {
