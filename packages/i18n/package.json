@@ -7,6 +7,10 @@
 			"types": "./dist/bundles/backend/index.d.ts",
 			"default": "./dist/bundles/backend/index.js"
 		},
+		"./email": {
+			"types": "./dist/bundles/email/index.d.ts",
+			"default": "./dist/bundles/email/index.js"
+		},
 		"./translate": {
 			"types": "./dist/translate.d.ts",
 			"default": "./dist/translate.js"
