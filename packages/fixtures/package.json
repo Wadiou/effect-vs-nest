@@ -12,6 +12,9 @@
 		"build": "tsc",
 		"typecheck": "tsc --noEmit"
 	},
+	"dependencies": {
+		"@repo/shared": "workspace:*"
+	},
 	"devDependencies": {
 		"@repo/typescript-config": "workspace:*",
 		"@types/node": "catalog:",

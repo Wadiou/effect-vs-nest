@@ -671,6 +671,10 @@ importers:
         version: 7.0.2
 
   packages/fixtures:
+    dependencies:
+      '@repo/shared':
+        specifier: workspace:*
+        version: link:../shared
     devDependencies:
       '@repo/typescript-config':
         specifier: workspace:*
